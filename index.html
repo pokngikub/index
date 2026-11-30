@@ -1,0 +1,1651 @@
+<script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- ตั้งค่าสีและฟอนต์เพิ่มเติมสำหรับ Tailwind CSS -<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การพัฒนาเว็บไซต์เพื่อให้ความรู้เกี่ยวกับกฎหมายแรงงาน</title>
+    
+    <!-- เรียกใช้งานฟอนต์ภาษาไทย Sarabun และ Prompt จาก Google Fonts เพื่อความทันสมัยและอ่านง่าย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- เรียกใช้งาน Font Awesome สำหรับไอคอนประกอบเนื้อหาและปุ่มกด -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- เรียกใช้งาน Tailwind CSS ผ่าน CDN -->->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43', // สีน้ำเงินกรมท่าหลัก
+                            950: '#0a1c2e',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#d97706', // สีทองอ่อน/อำพันสำหรับเน้นจุดสำคัญ
+                            600: '#b45309',
+                            700: '#92400e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-gold-200 selection:text-navy-900">
+
+    <!-- =====================================================================
+         1. HEADER & NAVIGATION BAR (แถบนำทางด้านบนและแถบแสดงความคืบหน้า)
+         ===================================================================== -->
+    <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-40 border-b-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                
+                <!-- โลโก้และชื่อเว็บไซต์ -->
+                <div class="flex items-center justify-between">
+                    <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 shadow-md group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-scale-balanced text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-gold-300 font-heading font-medium block">สื่อการเรียนรู้ออนไลน์</span>
+                            <h1 class="text-base sm:text-lg font-heading font-bold leading-tight text-white group-hover:text-gold-200 transition-colors">
+                                การพัฒนาเว็บไซต์เพื่อให้ความรู้เกี่ยวกับกฎหมายแรงงาน
+                            </h1>
+                        </div>
+                    </button>
+
+                    <!-- ปุ่มเปิดเมนูสำหรับหน้าจอมือถือ -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg bg-navy-800 text-gold-300 hover:bg-navy-700 focus:outline-none" aria-label="เปิดเมนู">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- เมนูหลักและแถบความคืบหน้า (Desktop) -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button onclick="navigateTo('home')" id="nav-btn-home" class="px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-navy-800 text-gold-300 border border-navy-700 hover:bg-navy-700">
+                        <i class="fa-solid fa-house mr-1.5"></i> หน้าแรก
+                    </button>
+                    
+                    <button onclick="openSummaryModal()" class="px-4 py-2 rounded-lg text-sm font-medium bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold shadow transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-award"></i> สรุปผลคะแนน & เกียรติบัตร
+                    </button>
+
+                    <!-- แถบความคืบหน้าการเรียน -->
+                    <div class="bg-navy-950 px-4 py-2 rounded-xl border border-navy-700 min-w-[190px]">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-300">ความคืบหน้า</span>
+                            <span id="header-progress-text" class="text-gold-400 font-bold">0/5 บท (0%)</span>
+                        </div>
+                        <div class="w-full bg-navy-800 rounded-full h-2 overflow-hidden">
+                            <div id="header-progress-bar" class="bg-gradient-to-r from-gold-400 to-gold-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แถบปุ่มเลือกบทเรียน 5 หัวข้อ (Desktop Sub-nav) -->
+            <nav class="hidden md:flex items-center gap-2 pb-3 overflow-x-auto" aria-label="เมนูบทเรียน">
+                <span class="text-xs text-slate-400 mr-1 whitespace-nowrap"><i class="fa-solid fa-book-open mr-1"></i>บทเรียน:</span>
+                <div id="desktop-lesson-nav" class="flex items-center gap-2">
+                    <!-- สร้างปุ่มบทเรียน 1-5 อัตโนมัติด้วย JavaScript -->
+                </div>
+            </nav>
+        </div>
+
+        <!-- เมนูสำหรับหน้าจอมือถือ (Mobile Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-navy-800 px-4 pt-3 pb-5 space-y-3">
+            <div class="bg-navy-900 p-3 rounded-xl border border-navy-800">
+                <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-slate-300">ความคืบหน้าการเรียนรู้</span>
+                    <span id="mobile-progress-text" class="text-gold-400 font-bold">0/5 บท (0%)</span>
+                </div>
+                <div class="w-full bg-navy-800 rounded-full h-2.5 overflow-hidden">
+                    <div id="mobile-progress-bar" class="bg-gold-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="navigateTo('home'); toggleMobileMenu();" class="p-3 rounded-xl bg-navy-800 text-white text-sm font-medium text-center hover:bg-navy-700">
+                    <i class="fa-solid fa-house mr-1 text-gold-400"></i> หน้าแรก
+                </button>
+                <button onclick="openSummaryModal(); toggleMobileMenu();" class="p-3 rounded-xl bg-gold-500 text-navy-950 text-sm font-bold text-center hover:bg-gold-400">
+                    <i class="fa-solid fa-award mr-1"></i> สรุปคะแนน
+                </button>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-navy-800">
+                <p class="text-xs text-slate-400 px-1">เลือกหัวข้อบทเรียนทั้ง 5 บท:</p>
+                <div id="mobile-lesson-nav" class="space-y-1.5">
+                    <!-- สร้างปุ่มบทเรียนสำหรับมือถือด้วย JavaScript -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         กล่องแจ้งเตือนแบบกำหนดเอง (Custom Toast Notification - แทน alert())
+         ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         MAIN CONTENT AREA (พื้นที่แสดงผลหลักแบบ Single-Page Application)
+         ===================================================================== -->
+    <main class="flex-grow">
+        
+        <!-- -----------------------------------------------------------------
+             VIEW 1: หน้าแรก (HERO SECTION & ภาพรวมบทเรียน 5 หัวข้อ)
+             ----------------------------------------------------------------- -->
+        <section id="view-home" class="block">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+                <!-- ลวดลายตกแต่งพื้นหลัง -->
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-400 blur-3xl"></div>
+                    <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-blue-400 blur-3xl"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-medium">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>แหล่งเรียนรู้กฎหมายแรงงานไทยฉบับเข้าใจง่าย</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-heading font-bold leading-tight text-white">
+                            เรียนรู้สิทธิ หน้าที่ และความคุ้มครองตาม <span class="text-gold-400">กฎหมายแรงงาน</span> อย่างถูกต้อง
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">
+                            เว็บไซต์เพื่อการศึกษานี้พัฒนาขึ้นเพื่อถ่ายทอดองค์ความรู้พื้นฐานด้านกฎหมายแรงงานที่สำคัญสำหรับลูกจ้าง นายจ้าง นักเรียน นักศึกษา และประชาชนทั่วไป ผ่านเนื้อหาที่สรุปเข้าใจง่าย พร้อมแบบทดสอบวัดความเข้าใจครบทั้ง 5 หมวดหมู่
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="navigateTo('lesson', 1)" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-heading font-bold text-sm sm:text-base shadow-lg shadow-gold-500/20 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-play"></i> เริ่มเรียนบทที่ 1 ทันที
+                            </button>
+                            <button onclick="openSummaryModal()" class="px-6 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-navy-600 font-heading font-medium text-sm sm:text-base transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-chart-pie text-gold-400"></i> ดูผลคะแนนของฉัน
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- การ์ดสถิติและวัตถุประสงค์ด้านขวา -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-4 shadow-xl">
+                            <h3 class="font-heading font-semibold text-lg text-gold-300 flex items-center gap-2 border-b border-white/10 pb-3">
+                                <i class="fa-solid fa-bullseye"></i> โครงสร้างหลักสูตรการเรียนรู้
+                            </h3>
+                            <ul class="space-y-3 text-sm text-slate-200">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-300 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-book text-xs"></i></span>
+                                    <span><strong>5 บทเรียนหลัก:</strong> ครอบคลุมตั้งแต่หลักการพื้นฐานจนถึงสัญญาจ้างและประกันสังคม</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-300 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-pen-to-square text-xs"></i></span>
+                                    <span><strong>25 ข้อสอบวัดผล:</strong> แบบทดสอบท้ายบท บทละ 5 ข้อ พร้อมเฉลยเหตุผลทางกฎหมายทันที</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-300 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-certificate text-xs"></i></span>
+                                    <span><strong>เกียรติบัตรจำลอง:</strong> รับเกียรติบัตรอิเล็กทรอนิกส์เมื่อทำแบบทดสอบครบทุกบทเรียน</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ส่วนแสดงรายการบทเรียนทั้ง 5 หัวข้อในรูปแบบการ์ด (Lesson Cards Grid) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-gold-600 font-heading font-semibold text-sm uppercase tracking-wider">สารบัญบทเรียนทั้งหมด</span>
+                        <h3 class="text-2xl sm:text-3xl font-heading font-bold text-navy-900 mt-1">เลือกหัวข้อที่ต้องการศึกษา</h3>
+                    </div>
+                    <button onclick="resetAllProgress()" class="text-xs text-slate-500 hover:text-red-600 underline self-start sm:self-auto transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> รีเซ็ตประวัติการเรียนทั้งหมด
+                    </button>
+                </div>
+
+                <!-- Grid แสดงการ์ด 5 บทเรียน (สร้างด้วย JS) -->
+                <div id="lesson-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- การ์ดบทเรียนจะถูกเรนเดอร์ที่นี่ -->
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------------------------------
+             VIEW 2: หน้าเนื้อหาบทเรียนและแบบทดสอบประจำบท (LESSON & QUIZ VIEW)
+             ----------------------------------------------------------------- -->
+        <section id="view-lesson" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- แถบนำทางย้อนกลับและตัวเลือกสลับโหมด เนื้อหา / แบบทดสอบ -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-navy-700 hover:text-navy-950 font-medium text-sm px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors self-start">
+                    <i class="fa-solid fa-arrow-left"></i> กลับหน้าภาพรวมบทเรียน
+                </button>
+
+                <!-- ปุ่มสลับโหมดระหว่าง "อ่านเนื้อหาบทเรียน" และ "ทำแบบทดสอบท้ายบท" -->
+                <div class="flex bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                    <button id="tab-btn-content" onclick="switchLessonTab('content')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-heading font-semibold transition-all bg-navy-900 text-white shadow">
+                        <i class="fa-solid fa-book-open mr-1.5"></i> เนื้อหาบทเรียน
+                    </button>
+                    <button id="tab-btn-quiz" onclick="switchLessonTab('quiz')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-heading font-semibold transition-all text-slate-600 hover:text-navy-900">
+                        <i class="fa-solid fa-clipboard-question mr-1.5"></i> แบบทดสอบท้ายบท (5 ข้อ)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ส่วนหัวของบทเรียนปัจจุบัน -->
+            <div id="lesson-header-banner" class="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-2xl p-6 sm:p-8 mb-6 shadow-md border-l-8 border-gold-500">
+                <!-- แทรกข้อมูลหัวข้อบทเรียนด้วย JS -->
+            </div>
+
+            <!-- พื้นที่แสดงเนื้อหาบทเรียน (Tab: Content) -->
+            <div id="lesson-content-panel" class="space-y-6">
+                <div id="lesson-body-container" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6 leading-relaxed text-slate-700">
+                    <!-- แทรกเนื้อหาบทเรียนโดยละเอียดด้วย JS -->
+                </div>
+
+                <!-- ปุ่มท้ายเนื้อหาเพื่อไปทำแบบทดสอบ -->
+                <div class="bg-gold-50 border border-gold-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-left">
+                        <div class="w-12 h-12 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center text-xl flex-shrink-0 mx-auto sm:mx-0">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-navy-900 text-lg">ศึกษาเนื้อหาบทนี้ครบถ้วนแล้วใช่ไหม?</h4>
+                            <p class="text-sm text-slate-600">ทดสอบความเข้าใจของคุณด้วยแบบทดสอบประจำบทจำนวน 5 ข้อ พร้อมดูเฉลยละเอียดทันที</p>
+                        </div>
+                    </div>
+                    <button onclick="switchLessonTab('quiz')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 font-heading font-bold text-sm shadow transition-all whitespace-nowrap">
+                        เริ่มทำแบบทดสอบท้ายบท <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- พื้นที่แสดงแบบทดสอบท้ายบท (Tab: Quiz) -->
+            <div id="lesson-quiz-panel" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-4 mb-6 gap-2">
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900">แบบทดสอบวัดความเข้าใจประจำบท</h3>
+                            <p class="text-sm text-slate-500">เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว (เกณฑ์ผ่าน 3 จาก 5 คะแนน)</p>
+                        </div>
+                        <span id="quiz-status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 self-start sm:self-auto">
+                            ยังไม่ส่งคำตอบ
+                        </span>
+                    </div>
+
+                    <!-- รายการคำถาม 5 ข้อ (สร้างด้วย JS) -->
+                    <div id="quiz-questions-container" class="space-y-8">
+                        <!-- คำถามและตัวเลือก ก ข ค ง -->
+                    </div>
+
+                    <!-- กล่องแสดงผลคะแนนหลังตรวจคำตอบ -->
+                    <div id="quiz-result-box" class="hidden mt-8 p-6 rounded-2xl border-2">
+                        <!-- แสดงผลลัพธ์คะแนนและปุ่มดำเนินการต่อ -->
+                    </div>
+
+                    <!-- ปุ่มควบคุมการทำแบบทดสอบ -->
+                    <div id="quiz-actions-footer" class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                        <button onclick="switchLessonTab('content')" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium text-sm transition-colors">
+                            <i class="fa-solid fa-book-open mr-1.5"></i> กลับไปทบทวนเนื้อหา
+                        </button>
+                        <button id="btn-submit-quiz" onclick="submitQuiz()" class="px-8 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-heading font-bold text-base shadow-md transition-all">
+                            <i class="fa-solid fa-check-circle mr-1.5"></i> ส่งคำตอบและตรวจคะแนน
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         5. SCORE SUMMARY & CERTIFICATE MODAL (หน้าต่างสรุปผลคะแนนรวม & เกียรติบัตร)
+         ===================================================================== -->
+    <div id="summary-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 animate-fadeIn">
+            
+            <!-- หัว Modal -->
+            <div class="bg-navy-900 text-white px-6 py-5 flex items-center justify-between border-b-4 border-gold-500">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-trophy text-gold-400 text-2xl"></i>
+                    <div>
+                        <h3 class="font-heading font-bold text-lg sm:text-xl">สรุปผลคะแนนการเรียนรู้กฎหมายแรงงาน</h3>
+                        <p class="text-xs text-slate-300">รายงานความก้าวหน้าและผลการทำแบบทดสอบทั้ง 5 บทเรียน</p>
+                    </div>
+                </div>
+                <button onclick="closeSummaryModal()" class="w-9 h-9 rounded-full bg-navy-800 hover:bg-navy-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- เนื้อหา Modal -->
+            <div class="p-6 sm:p-8 space-y-6 max-h-[80vh] overflow-y-auto">
+                
+                <!-- สรุปคะแนนรวมด้านบน -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-navy-50 border border-navy-100 rounded-2xl p-4 text-center">
+                        <span class="text-xs text-slate-500 font-medium block">บทเรียนที่ทำแบบทดสอบแล้ว</span>
+                        <span id="modal-completed-count" class="text-2xl sm:text-3xl font-heading font-bold text-navy-900 mt-1 block">0 / 5 บท</span>
+                    </div>
+                    <div class="bg-gold-50 border border-gold-200 rounded-2xl p-4 text-center">
+                        <span class="text-xs text-gold-800 font-medium block">คะแนนรวมทั้งหมด</span>
+                        <span id="modal-total-score" class="text-2xl sm:text-3xl font-heading font-bold text-gold-600 mt-1 block">0 / 25 คะแนน</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                        <span class="text-xs text-emerald-800 font-medium block">ระดับผลการประเมิน</span>
+                        <span id="modal-grade-status" class="text-lg sm:text-xl font-heading font-bold text-emerald-700 mt-2 block">กำลังเรียนรู้</span>
+                    </div>
+                </div>
+
+                <!-- ตารางรายละเอียดคะแนนรายบท -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-navy-900 text-xs sm:text-sm font-heading">
+                                <th class="py-3 px-4">บทเรียน</th>
+                                <th class="py-3 px-4 text-center">สถานะ</th>
+                                <th class="py-3 px-4 text-center">คะแนน</th>
+                                <th class="py-3 px-4 text-right">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal-score-table-body" class="divide-y divide-slate-200 text-sm">
+                            <!-- แทรกแถวข้อมูลทั้ง 5 บทด้วย JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- ส่วนเกียรติบัตรจำลอง (แสดงเต็มรูปแบบเมื่อทำครบ 5 บท) -->
+                <div id="certificate-section" class="border-2 border-dashed border-slate-300 rounded-2xl p-6 bg-slate-50 text-center">
+                    <!-- แทรกเนื้อหาเกียรติบัตรด้วย JS -->
+                </div>
+
+            </div>
+
+            <!-- ท้าย Modal -->
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex justify-end">
+                <button onclick="closeSummaryModal()" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-medium text-sm transition-colors">
+                    ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         FOOTER (ส่วนท้ายเว็บไซต์)
+         ===================================================================== -->
+    <footer class="bg-navy-950 text-slate-400 py-8 px-4 sm:px-6 lg:px-8 border-t border-navy-800 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-scale-balanced text-gold-500 text-lg"></i>
+                <span class="text-slate-200 font-heading font-semibold">โครงงานพัฒนาเว็บไซต์เพื่อให้ความรู้เกี่ยวกับกฎหมายแรงงาน</span>
+            </div>
+            <p class="text-xs text-center md:text-right text-slate-400">
+                เนื้อหาอ้างอิงตาม พ.ร.บ. คุ้มครองแรงงาน และ พ.ร.บ. ประกันสังคม เพื่อวัตถุประสงค์ทางการศึกษาเท่านั้น
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC & COURSE DATABASE (ฐานข้อมูลบทเรียน 5 บท + ข้อสอบ 25 ข้อ)
+         ===================================================================== -->
+    <script>
+        /**
+         * ฐานข้อมูลบทเรียนทั้ง 5 หัวข้อ พร้อมเนื้อหาที่จัดรูปแบบสวยงามและข้อสอบบทละ 5 ข้อ (รวม 25 ข้อ)
+         */
+        const lessonsData = [
+            {
+                id: 1,
+                shortTitle: "บทที่ 1: หลักกฎหมายแรงงาน",
+                title: "บทที่ 1: หลักกฎหมายแรงงาน",
+                subtitle: "ความหมาย ความสำคัญ ลักษณะเฉพาะ และประเภทของกฎหมายแรงงานในประเทศไทย",
+                icon: "fa-landmark",
+                duration: "อ่านประมาณ 5 นาที",
+                contentHTML: `
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">1.1</span>
+                                ความหมายและความสำคัญของกฎหมายแรงงาน
+                            </h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                <strong>กฎหมายแรงงาน (Labor Law)</strong> คือ กฎหมายที่บัญญัติถึงสิทธิและหน้าที่ระหว่าง <strong>"นายจ้าง"</strong> และ <strong>"ลูกจ้าง"</strong> รวมถึงกำหนดมาตรฐานขั้นต่ำในการจ้างงานและการใช้แรงงาน เพื่อให้ลูกจ้างได้รับการปฏิบัติอย่างเป็นธรรม มีความปลอดภัยในการทำงาน และมีความมั่นคงในชีวิต ขณะเดียวกันก็ช่วยสร้างความสงบสุขและประสิทธิภาพในการผลิตให้แก่สถานประกอบการ
+                            </p>
+                        </div>
+
+                        <div class="bg-navy-50 border-l-4 border-navy-800 p-5 rounded-r-xl">
+                            <h4 class="font-heading font-bold text-navy-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-star text-gold-500"></i> จุดเน้นทางกฎหมาย: ลักษณะพิเศษของกฎหมายแรงงาน
+                            </h4>
+                            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-700">
+                                <li><strong>เป็นกฎหมายเกี่ยวกับความสงบเรียบร้อยและศีลธรรมอันดีของประชาชน:</strong> นายจ้างและลูกจ้างจะตกลงทำสัญญาให้ลูกจ้างได้รับสิทธิน้อยกว่าที่กฎหมายกำหนดไว้ไม่ได้ ข้อตกลงที่ขัดต่อกฎหมายแรงงานจะตกเป็น <em>โมฆะ</em></li>
+                                <li><strong>จำกัดเสรีภาพในการทำสัญญา:</strong> รัฐเข้ามาแทรกแซงเพื่อคุ้มครองลูกจ้างซึ่งมักมีอำนาจต่อรองทางเศรษฐกิจน้อยกว่านายจ้าง</li>
+                                <li><strong>มีบทลงโทษทางอาญา:</strong> หากนายจ้างฝ่าฝืนไม่ปฏิบัติตามมาตรฐานขั้นต่ำ อาจมีโทษทั้งปรับและจำคุก</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">1.2</span>
+                                ประเภทของกฎหมายแรงงานที่สำคัญในประเทศไทย
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <h4 class="font-heading font-bold text-navy-800 mb-1">1. พ.ร.บ. คุ้มครองแรงงาน พ.ศ. 2541</h4>
+                                    <p class="text-sm text-slate-600">กำหนดมาตรฐานขั้นต่ำในการทำงาน เช่น เวลาทำงาน วันหยุด วันลา ค่าจ้างขั้นต่ำ ค่าล่วงเวลา และค่าชดเชย</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <h4 class="font-heading font-bold text-navy-800 mb-1">2. พ.ร.บ. แรงงานสัมพันธ์ พ.ศ. 2518</h4>
+                                    <p class="text-sm text-slate-600">วางหลักเกณฑ์การยื่นข้อเรียกร้อง การเจรจาต่อรอง การจัดตั้งสหภาพแรงงาน และการระงับข้อพิพาทแรงงาน</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <h4 class="font-heading font-bold text-navy-800 mb-1">3. พ.ร.บ. ประกันสังคม พ.ศ. 2533</h4>
+                                    <p class="text-sm text-slate-600">สร้างหลักประกันความมั่นคงให้แก่ผู้ประกันตนเมื่อเจ็บป่วย คลอดบุตร ทุพพลภาพ ตาย สงเคราะห์บุตร ชราภาพ และว่างงาน</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <h4 class="font-heading font-bold text-navy-800 mb-1">4. พ.ร.บ. เงินทดแทน พ.ศ. 2537</h4>
+                                    <p class="text-sm text-slate-600">คุ้มครองลูกจ้างที่ประสบอันตราย เจ็บป่วย หรือสูญหายอันเนื่องมาจากการทำงานให้นายจ้าง</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "วัตถุประสงค์หลักของการบัญญัติกฎหมายแรงงานคือข้อใด?",
+                        options: [
+                            "ก. เพื่อให้นายจ้างสามารถกำหนดค่าจ้างได้อย่างอิสระตามความพอใจ",
+                            "ข. เพื่อกำหนดมาตรฐานขั้นต่ำในการจ้างงานและสร้างความเป็นธรรมระหว่างนายจ้างกับลูกจ้าง",
+                            "ค. เพื่อยกเลิกการทำสัญญาจ้างแรงงานในภาคเอกชนทั้งหมด",
+                            "ง. เพื่อให้ลูกจ้างมีอำนาจบริหารกิจการแทนนายจ้าง"
+                        ],
+                        correct: 1,
+                        explanation: "กฎหมายแรงงานมีเป้าหมายหลักในการกำหนดมาตรฐานขั้นต่ำเพื่อคุ้มครองลูกจ้างให้ได้รับความเป็นธรรมและปลอดภัย ควบคู่ไปกับการรักษาความสงบสุขในการทำงาน"
+                    },
+                    {
+                        question: "หากนายจ้างและลูกจ้างตกลงทำสัญญาจ้าง โดยกำหนดให้ลูกจ้างได้รับวันหยุดน้อยกว่าที่ พ.ร.บ. คุ้มครองแรงงาน กำหนด ข้อตกลงนั้นมีผลทางกฎหมายอย่างไร?",
+                        options: [
+                            "ก. มีผลสมบูรณ์เพราะทั้งสองฝ่ายยินยอมพร้อมใจกัน",
+                            "ข. มีผลสมบูรณ์เฉพาะช่วงทดลองงานเท่านั้น",
+                            "ค. ตกเป็นโมฆะ เพราะกฎหมายแรงงานเป็นกฎหมายเกี่ยวกับความสงบเรียบร้อยของประชาชน",
+                            "ง. ใช้บังคับได้หากทำสัญญาเป็นลายลักษณ์อักษร"
+                        ],
+                        correct: 2,
+                        explanation: "กฎหมายคุ้มครองแรงงานเป็นกฎหมายเกี่ยวกับความสงบเรียบร้อยของประชาชน ข้อตกลงใดที่ขัดหรือแย้งและให้สิทธิน้อยกว่ากฎหมายขั้นต่ำจะตกเป็นโมฆะ"
+                    },
+                    {
+                        question: "กฎหมายฉบับใดที่กำหนดหลักเกณฑ์เกี่ยวกับการจัดตั้งสหภาพแรงงานและการเจรจาต่อรองข้อพิพาทแรงงาน?",
+                        options: [
+                            "ก. พระราชบัญญัติแรงงานสัมพันธ์ พ.ศ. 2518",
+                            "ข. พระราชบัญญัติเงินทดแทน พ.ศ. 2537",
+                            "ค. พระราชบัญญัติประกันสังคม พ.ศ. 2533",
+                            "ง. ประมวลกฎหมายแพ่งและพาณิชย์"
+                        ],
+                        correct: 0,
+                        explanation: "พ.ร.บ. แรงงานสัมพันธ์ พ.ศ. 2518 เป็นกฎหมายที่ว่าด้วยความสัมพันธ์ระหว่างฝ่ายนายจ้างและลูกจ้าง การยื่นข้อเรียกร้อง และการจัดตั้งสหภาพแรงงาน"
+                    },
+                    {
+                        question: "ข้อใดกล่าวถูกต้องเกี่ยวกับ 'ลักษณะของกฎหมายแรงงาน'?",
+                        options: [
+                            "ก. เป็นกฎหมายเอกชนล้วนๆ ที่รัฐไม่เข้ามาแทรกแซง",
+                            "ข. ไม่มีบทลงโทษทางอาญา มีเพียงค่าปรับทางแพ่งเท่านั้น",
+                            "ค. รัฐเข้ามาจำกัดเสรีภาพในการทำสัญญาเพื่อคุ้มครองผู้มีอำนาจต่อรองน้อยกว่า",
+                            "ง. ใช้บังคับเฉพาะข้าราชการและพนักงานรัฐวิสาหกิจเท่านั้น"
+                        ],
+                        correct: 2,
+                        explanation: "กฎหมายแรงงานมีลักษณะกึ่งมหาชนที่รัฐเข้ามาจำกัดเสรีภาพในการทำสัญญา เพื่อป้องกันไม่ให้นายจ้างเอาเปรียบลูกจ้างที่มีอำนาจต่อรองน้อยกว่า"
+                    },
+                    {
+                        question: "หากลูกจ้างต้องการเรียกร้องค่าจ้างขั้นต่ำและวันหยุดพักผ่อนประจำปี ต้องอ้างอิงตามกฎหมายฉบับใดเป็นหลัก?",
+                        options: [
+                            "ก. พ.ร.บ. จัดหางานและคุ้มครองคนหางาน",
+                            "ข. พ.ร.บ. คุ้มครองแรงงาน พ.ศ. 2541",
+                            "ค. พ.ร.บ. ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน",
+                            "ง. พ.ร.บ. การทำงานของคนต่างด้าว"
+                        ],
+                        correct: 1,
+                        explanation: "พ.ร.บ. คุ้มครองแรงงาน พ.ศ. 2541 เป็นกฎหมายหลักที่กำหนดสิทธิขั้นต่ำเรื่องเวลาทำงาน วันหยุด วันลา และค่าจ้าง"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                shortTitle: "บทที่ 2: กฎหมายคุ้มครองแรงงาน",
+                title: "บทที่ 2: กฎหมายคุ้มครองแรงงาน",
+                subtitle: "เวลาทำงานปกติ เวลาพัก วันหยุด วันลาประเภทต่างๆ และการคุ้มครองแรงงานหญิงและเด็ก",
+                icon: "fa-shield-halved",
+                duration: "อ่านประมาณ 6 นาที",
+                contentHTML: `
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">2.1</span>
+                                เวลาทำงานปกติ และเวลาพัก
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <h4 class="font-heading font-bold text-navy-900 mb-2"><i class="fa-regular fa-clock text-gold-600 mr-1.5"></i> เวลาทำงานปกติ</h4>
+                                    <ul class="text-sm space-y-1.5 text-slate-700">
+                                        <li>• <strong>งานทั่วไป:</strong> ไม่เกิน <strong>8 ชั่วโมง/วัน</strong> และรวมไม่เกิน <strong>48 ชั่วโมง/สัปดาห์</strong></li>
+                                        <li>• <strong>งานอันตรายต่อสุขภาพ/ความปลอดภัย:</strong> ไม่เกิน <strong>7 ชั่วโมง/วัน</strong> และรวมไม่เกิน <strong>42 ชั่วโมง/สัปดาห์</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <h4 class="font-heading font-bold text-navy-900 mb-2"><i class="fa-solid fa-mug-hot text-gold-600 mr-1.5"></i> เวลาพักระหว่างการทำงาน</h4>
+                                    <ul class="text-sm space-y-1.5 text-slate-700">
+                                        <li>• ต้องจัดให้มีเวลาพักติดต่อกันไม่น้อยกว่า <strong>1 ชั่วโมง/วัน</strong> หลังจากลูกจ้างทำงานมาแล้วไม่เกิน 5 ชั่วโมงติดต่อกัน</li>
+                                        <li>• กรณีทำโอที (OT) ต่อจากเวลาทำงานปกติตั้งแต่ 2 ชั่วโมงขึ้นไป ต้องจัดให้พักก่อนทำโอทีไม่น้อยกว่า <strong>20 นาที</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">2.2</span>
+                                วันหยุด และสิทธิการลาที่ลูกจ้างควรรู้
+                            </h3>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="w-full text-sm text-left">
+                                    <thead class="bg-navy-900 text-white font-heading">
+                                        <tr>
+                                            <th class="py-3 px-4">ประเภทวันหยุด / วันลา</th>
+                                            <th class="py-3 px-4">สิทธิขั้นต่ำตามกฎหมาย</th>
+                                            <th class="py-3 px-4">การได้รับค่าจ้าง</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr>
+                                            <td class="py-3 px-4 font-semibold text-navy-900">วันหยุดประจำสัปดาห์</td>
+                                            <td class="py-3 px-4">ไม่น้อยกว่า 1 วัน/สัปดาห์ (ห่างกันไม่เกิน 6 วัน)</td>
+                                            <td class="py-3 px-4 text-emerald-700 font-medium">ลูกจ้างรายเดือนได้รับค่าจ้าง</td>
+                                        </tr>
+                                        <tr class="bg-slate-50">
+                                            <td class="py-3 px-4 font-semibold text-navy-900">วันหยุดตามประเพณี</td>
+                                            <td class="py-3 px-4">ไม่น้อยกว่า 13 วัน/ปี (รวมวันแรงงานแห่งชาติ)</td>
+                                            <td class="py-3 px-4 text-emerald-700 font-medium">ได้รับค่าจ้างทุกประเภทลูกจ้าง</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 px-4 font-semibold text-navy-900">วันหยุดพักผ่อนประจำปี (พักร้อน)</td>
+                                            <td class="py-3 px-4">ทำงานครบ 1 ปี มีสิทธิไม่น้อยกว่า 6 วันทำงาน/ปี</td>
+                                            <td class="py-3 px-4 text-emerald-700 font-medium">ได้รับค่าจ้างเท่าวันทำงานปกติ</td>
+                                        </tr>
+                                        <tr class="bg-slate-50">
+                                            <td class="py-3 px-4 font-semibold text-navy-900">วันลาป่วย</td>
+                                            <td class="py-3 px-4">ลาได้เท่าที่ป่วยจริง (ลาตั้งแต่ 3 วันขึ้นไป นายจ้างขอใบรับรองแพทย์ได้)</td>
+                                            <td class="py-3 px-4 text-emerald-700 font-medium">ได้รับค่าจ้างปีละไม่เกิน 30 วันทำงาน</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 px-4 font-semibold text-navy-900">วันลากิจธุระอันจำเป็น</td>
+                                            <td class="py-3 px-4">ไม่น้อยกว่า 3 วันทำงาน/ปี</td>
+                                            <td class="py-3 px-4 text-emerald-700 font-medium">ได้รับค่าจ้างปีละไม่เกิน 3 วันทำงาน</td>
+                                        </tr>
+                                        <tr class="bg-slate-50">
+                                            <td class="py-3 px-4 font-semibold text-navy-900">วันลาคลอดบุตร</td>
+                                            <td class="py-3 px-4">ครรภ์หนึ่งไม่เกิน 98 วัน (นับรวมวันหยุดระหว่างลา)</td>
+                                            <td class="py-3 px-4 text-emerald-700 font-medium">นายจ้างจ่ายค่าจ้างไม่เกิน 45 วัน (+ประกันสังคม 45 วัน)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="bg-gold-50 border-l-4 border-gold-500 p-5 rounded-r-xl">
+                            <h4 class="font-heading font-bold text-navy-900 mb-2">
+                                <i class="fa-solid fa-child-reaching text-gold-600 mr-1.5"></i> การคุ้มครองแรงงานหญิงและแรงงานเด็ก
+                            </h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                <strong>แรงงานเด็ก:</strong> ห้ามจ้างเด็กอายุต่ำกว่า <strong>15 ปี</strong> เป็นลูกจ้างโดยเด็ดขาด หากจ้างเด็กอายุต่ำกว่า 18 ปี ต้องแจ้งพนักงานตรวจแรงงานภายใน 15 วัน ห้ามให้ทำงานล่วงเวลา ทำงานในวันหยุด หรือทำงานในช่วงเวลา 22.00 – 06.00 น.<br>
+                                <strong>แรงงานหญิงมีครรภ์:</strong> ห้ามให้นายจ้างเลิกจ้างลูกจ้างหญิงเพราะเหตุมีครรภ์ และห้ามให้ลูกจ้างหญิงมีครรภ์ทำงานระหว่างเวลา 22.00 – 06.00 น. หรือทำงานล่วงเวลา (เว้นแต่ทำงานตำแหน่งบริหาร/วิชาการที่ยินยอมและไม่กระทบต่อครรภ์)
+                            </p>
+                        </div>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "ตาม พ.ร.บ. คุ้มครองแรงงาน เวลาทำงานปกติสำหรับงานทั่วไปกำหนดไว้สูงสุดไม่เกินกี่ชั่วโมงต่อวันและต่อสัปดาห์?",
+                        options: [
+                            "ก. ไม่เกิน 7 ชั่วโมง/วัน และ 42 ชั่วโมง/สัปดาห์",
+                            "ข. ไม่เกิน 8 ชั่วโมง/วัน และ 48 ชั่วโมง/สัปดาห์",
+                            "ค. ไม่เกิน 9 ชั่วโมง/วัน และ 54 ชั่วโมง/สัปดาห์",
+                            "ง. ไม่เกิน 10 ชั่วโมง/วัน และ 60 ชั่วโมง/สัปดาห์"
+                        ],
+                        correct: 1,
+                        explanation: "กฎหมายกำหนดเวลาทำงานปกติสำหรับงานทั่วไปไม่เกินวันละ 8 ชั่วโมง และรวมทั้งสัปดาห์ไม่เกิน 48 ชั่วโมง"
+                    },
+                    {
+                        question: "ลูกจ้างที่ทำงานติดต่อกันครบ 1 ปี มีสิทธิได้รับวันหยุดพักผ่อนประจำปี (พักร้อน) อย่างน้อยกี่วันทำงาน?",
+                        options: [
+                            "ก. ไม่น้อยกว่า 3 วันทำงาน",
+                            "ข. ไม่น้อยกว่า 6 วันทำงาน",
+                            "ค. ไม่น้อยกว่า 10 วันทำงาน",
+                            "ง. ไม่น้อยกว่า 13 วันทำงาน"
+                        ],
+                        correct: 1,
+                        explanation: "ลูกจ้างซึ่งทำงานติดต่อกันมาแล้วครบ 1 ปี มีสิทธิหยุดพักผ่อนประจำปีได้ปีหนึ่งไม่น้อยกว่า 6 วันทำงาน โดยได้รับค่าจ้างปกติ"
+                    },
+                    {
+                        question: "ลูกจ้างมีสิทธิได้รับค่าจ้างในวัน 'ลากิจธุระอันจำเป็น' อย่างน้อยปีละกี่วันทำงาน?",
+                        options: [
+                            "ก. ปีละไม่น้อยกว่า 3 วันทำงาน",
+                            "ข. ปีละไม่น้อยกว่า 6 วันทำงาน",
+                            "ค. ปีละไม่น้อยกว่า 15 วันทำงาน",
+                            "ง. ลากิจไม่ได้รับค่าจ้างทุกกรณี"
+                        ],
+                        correct: 0,
+                        explanation: "ตามกฎหมายคุ้มครองแรงงานฉบับแก้ไข ลูกจ้างมีสิทธิลาเพื่อกิจธุระอันจำเป็นได้ปีละไม่น้อยกว่า 3 วันทำงาน โดยนายจ้างต้องจ่ายค่าจ้างให้"
+                    },
+                    {
+                        question: "กฎหมายคุ้มครองแรงงานห้ามจ้างเด็กอายุต่ำกว่ากี่ปีเข้าทำงานเป็นลูกจ้าง?",
+                        options: [
+                            "ก. ต่ำกว่า 13 ปี",
+                            "ข. ต่ำกว่า 15 ปี",
+                            "ค. ต่ำกว่า 16 ปี",
+                            "ง. ต่ำกว่า 18 ปี"
+                        ],
+                        correct: 1,
+                        explanation: "มาตรา 44 แห่ง พ.ร.บ. คุ้มครองแรงงาน ห้ามมิให้นายจ้างจ้างเด็กอายุต่ำกว่า 15 ปีเป็นลูกจ้างโดยเด็ดขาด"
+                    },
+                    {
+                        question: "สิทธิการลาคลอดบุตรของลูกจ้างหญิงตามกฎหมายปัจจุบัน กำหนดไว้ครรภ์หนึ่งไม่เกินกี่วัน และนายจ้างต้องจ่ายค่าจ้างกี่วัน?",
+                        options: [
+                            "ก. ลาได้ไม่เกิน 90 วัน นายจ้างจ่ายค่าจ้าง 30 วัน",
+                            "ข. ลาได้ไม่เกิน 98 วัน นายจ้างจ่ายค่าจ้างไม่เกิน 45 วัน",
+                            "ค. ลาได้ไม่เกิน 120 วัน นายจ้างจ่ายค่าจ้าง 60 วัน",
+                            "ง. ลาได้ไม่เกิน 60 วัน นายจ้างจ่ายค่าจ้างเต็มจำนวน"
+                        ],
+                        correct: 1,
+                        explanation: "ลูกจ้างหญิงมีครรภ์มีสิทธิลาเพื่อคลอดบุตรครรภ์หนึ่งไม่เกิน 98 วัน (นับรวมวันหยุด) โดยนายจ้างจ่ายค่าจ้างเท่ากับวันทำงานตลอดระยะเวลาที่ลาแต่ไม่เกิน 45 วัน"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                shortTitle: "บทที่ 3: ค่าตอบแทนตามกฎหมาย",
+                title: "บทที่ 3: ค่าตอบแทนตามกฎหมายคุ้มครองแรงงาน",
+                subtitle: "ค่าจ้างขั้นต่ำ ค่าล่วงเวลา (OT) อัตรา 1.5 และ 3 เท่า และค่าชดเชยการเลิกจ้าง",
+                icon: "fa-coins",
+                duration: "อ่านประมาณ 6 นาที",
+                contentHTML: `
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">3.1</span>
+                                อัตราค่าล่วงเวลา (OT) และค่าทำงานในวันหยุด
+                            </h3>
+                            <p class="text-slate-700 mb-4">
+                                การให้ลูกจ้างทำงานล่วงเวลาหรือทำงานในวันหยุด นายจ้างต้องได้รับความยินยอมจากลูกจ้างก่อนเป็นคราวๆ ไป และต้องจ่ายค่าตอบแทนตามอัตราที่กฎหมายกำหนดดังนี้:
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-navy-50 border border-navy-200 p-5 rounded-2xl text-center">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-gold-300 text-xs font-bold mb-2">OT วันทำงานปกติ</span>
+                                    <div class="text-3xl font-heading font-bold text-navy-900 my-1">1.5 เท่า</div>
+                                    <p class="text-xs text-slate-600">ของอัตราค่าจ้างต่อชั่วโมงในวันทำงานปกติ (ทำงานเกินเวลาปกติ)</p>
+                                </div>
+                                <div class="bg-gold-50 border border-gold-300 p-5 rounded-2xl text-center">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-bold mb-2">ทำงานในวันหยุด (ในเวลา)</span>
+                                    <div class="text-3xl font-heading font-bold text-gold-700 my-1">1 เท่า / 2 เท่า</div>
+                                    <p class="text-xs text-slate-600">ลูกจ้างรายเดือนได้เพิ่ม <strong>1 เท่า</strong> / ลูกจ้างรายวันได้ <strong>2 เท่า</strong> ของค่าจ้างวันทำงาน</p>
+                                </div>
+                                <div class="bg-rose-50 border border-rose-200 p-5 rounded-2xl text-center">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold mb-2">OT ในวันหยุด</span>
+                                    <div class="text-3xl font-heading font-bold text-rose-700 my-1">3 เท่า</div>
+                                    <p class="text-xs text-slate-600">ของอัตราค่าจ้างต่อชั่วโมงในวันทำงาน (ทำเกินเวลาปกติในวันหยุด)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">3.2</span>
+                                อัตราค่าชดเชยเมื่อถูกเลิกจ้างโดยไม่มีความผิด
+                            </h3>
+                            <p class="text-slate-700 mb-3 text-sm sm:text-base">
+                                หากนายจ้างเลิกจ้างลูกจ้างโดยที่ลูกจ้างมิได้กระทำความผิดร้ายแรงตามกฎหมาย นายจ้างต้องจ่าย <strong>"ค่าชดเชย"</strong> ตามอายุงาน ดังนี้:
+                            </p>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="w-full text-sm text-left">
+                                    <thead class="bg-navy-900 text-white font-heading">
+                                        <tr>
+                                            <th class="py-3 px-4">ระยะเวลาการทำงานติดต่อกัน (อายุงาน)</th>
+                                            <th class="py-3 px-4 text-right">อัตราค่าชดเชยที่ได้รับ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr>
+                                            <td class="py-2.5 px-4">ครบ 120 วัน แต่ไม่ครบ 1 ปี</td>
+                                            <td class="py-2.5 px-4 text-right font-bold text-navy-900">ไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 30 วัน</td>
+                                        </tr>
+                                        <tr class="bg-slate-50">
+                                            <td class="py-2.5 px-4">ครบ 1 ปี แต่ไม่ครบ 3 ปี</td>
+                                            <td class="py-2.5 px-4 text-right font-bold text-navy-900">ไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 90 วัน</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2.5 px-4">ครบ 3 ปี แต่ไม่ครบ 6 ปี</td>
+                                            <td class="py-2.5 px-4 text-right font-bold text-navy-900">ไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 180 วัน</td>
+                                        </tr>
+                                        <tr class="bg-slate-50">
+                                            <td class="py-2.5 px-4">ครบ 6 ปี แต่ไม่ครบ 10 ปี</td>
+                                            <td class="py-2.5 px-4 text-right font-bold text-navy-900">ไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 240 วัน</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2.5 px-4">ครบ 10 ปี แต่ไม่ครบ 20 ปี</td>
+                                            <td class="py-2.5 px-4 text-right font-bold text-navy-900">ไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 300 วัน</td>
+                                        </tr>
+                                        <tr class="bg-gold-50">
+                                            <td class="py-2.5 px-4 font-semibold text-navy-900">ครบ 20 ปี ขึ้นไป</td>
+                                            <td class="py-2.5 px-4 text-right font-bold text-gold-700">ไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 400 วัน</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "หากนายจ้างให้ลูกจ้างทำงานล่วงเวลา (OT) ในวันทำงานปกติ นายจ้างต้องจ่ายค่าล่วงเวลาในอัตราเท่าใด?",
+                        options: [
+                            "ก. ไม่น้อยกว่า 1 เท่าของอัตราค่าจ้างต่อชั่วโมง",
+                            "ข. ไม่น้อยกว่า 1.5 เท่าของอัตราค่าจ้างต่อชั่วโมง",
+                            "ค. ไม่น้อยกว่า 2 เท่าของอัตราค่าจ้างต่อชั่วโมง",
+                            "ง. ไม่น้อยกว่า 3 เท่าของอัตราค่าจ้างต่อชั่วโมง"
+                        ],
+                        correct: 1,
+                        explanation: "การทำงานล่วงเวลาในวันทำงานปกติ กฎหมายกำหนดให้นายจ้างจ่ายค่าล่วงเวลาไม่น้อยกว่า 1.5 เท่าของอัตราค่าจ้างต่อชั่วโมง"
+                    },
+                    {
+                        question: "กรณีลูกจ้างทำงานล่วงเวลา (เกินเวลาทำงานปกติ) ใน 'วันหยุด' นายจ้างต้องจ่ายค่าล่วงเวลาในวันหยุดอัตราเท่าใด?",
+                        options: [
+                            "ก. ไม่น้อยกว่า 1.5 เท่าของอัตราค่าจ้างต่อชั่วโมง",
+                            "ข. ไม่น้อยกว่า 2 เท่าของอัตราค่าจ้างต่อชั่วโมง",
+                            "ค. ไม่น้อยกว่า 2.5 เท่าของอัตราค่าจ้างต่อชั่วโมง",
+                            "ง. ไม่น้อยกว่า 3 เท่าของอัตราค่าจ้างต่อชั่วโมง"
+                        ],
+                        correct: 3,
+                        explanation: "หากทำงานล่วงเวลาในวันหยุด นายจ้างต้องจ่ายค่าล่วงเวลาในวันหยุดในอัตราไม่น้อยกว่า 3 เท่าของอัตราค่าจ้างต่อชั่วโมงในวันทำงาน"
+                    },
+                    {
+                        question: "ลูกจ้างทำงานติดต่อกันครบ 120 วัน แต่ยังไม่ครบ 1 ปี หากถูกเลิกจ้างโดยไม่มีความผิด จะได้รับค่าชดเชยกี่วัน?",
+                        options: [
+                            "ก. ไม่ได้รับค่าชดเชยเพราะอายุงานไม่ถึง 1 ปี",
+                            "ข. ไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 30 วัน",
+                            "ค. ไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 60 วัน",
+                            "ง. ไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 90 วัน"
+                        ],
+                        correct: 1,
+                        explanation: "สิทธิในการได้รับค่าชดเชยเริ่มต้นเมื่อลูกจ้างทำงานติดต่อกันครบ 120 วัน โดยจะได้รับค่าชดเชยไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 30 วัน"
+                    },
+                    {
+                        question: "อัตราค่าชดเชยสูงสุดตาม พ.ร.บ. คุ้มครองแรงงาน สำหรับลูกจ้างที่มีอายุงานติดต่อกันครบ 20 ปีขึ้นไป คือเท่าใด?",
+                        options: [
+                            "ก. ค่าจ้างอัตราสุดท้าย 300 วัน",
+                            "ข. ค่าจ้างอัตราสุดท้าย 365 วัน",
+                            "ค. ค่าจ้างอัตราสุดท้าย 400 วัน",
+                            "ง. ค่าจ้างอัตราสุดท้าย 450 วัน"
+                        ],
+                        correct: 2,
+                        explanation: "ลูกจ้างที่ทำงานติดต่อกันครบ 20 ปีขึ้นไป มีสิทธิได้รับค่าชดเชยไม่น้อยกว่าค่าจ้างอัตราสุดท้าย 400 วัน"
+                    },
+                    {
+                        question: "ลูกจ้างรายเดือนมาทำงานในวันหยุดประจำสัปดาห์ (ในเวลาทำงานปกติ 8 ชั่วโมง) จะได้รับค่าทำงานในวันหยุดเพิ่มขึ้นอีกเท่าใด?",
+                        options: [
+                            "ก. เพิ่มขึ้นอีกไม่น้อยกว่า 1 เท่าของค่าจ้างในวันทำงาน",
+                            "ข. เพิ่มขึ้นอีกไม่น้อยกว่า 2 เท่าของค่าจ้างในวันทำงาน",
+                            "ค. เพิ่มขึ้นอีกไม่น้อยกว่า 3 เท่าของค่าจ้างในวันทำงาน",
+                            "ง. ไม่ได้รับเพิ่มเพราะรวมอยู่ในเงินเดือนแล้ว"
+                        ],
+                        correct: 0,
+                        explanation: "ลูกจ้างรายเดือนที่มีสิทธิได้รับค่าจ้างในวันหยุดอยู่แล้ว เมื่อมาทำงานในวันหยุดในเวลาทำงานปกติ จะได้รับค่าทำงานในวันหยุดเพิ่มขึ้นอีกไม่น้อยกว่า 1 เท่า"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                shortTitle: "บทที่ 4: ประกันสังคมและเงินทดแทน",
+                title: "บทที่ 4: กฎหมายประกันสังคมและกองทุนเงินทดแทน",
+                subtitle: "ความแตกต่างระหว่างประกันสังคม (ม.33, 39, 40) กับกองทุนเงินทดแทน และสิทธิประโยชน์ 7 กรณี",
+                icon: "fa-hand-holding-medical",
+                duration: "อ่านประมาณ 6 นาที",
+                contentHTML: `
+                    <div class="space-y-6">
+                        <div class="bg-navy-900 text-white p-6 rounded-2xl">
+                            <h3 class="text-lg font-heading font-bold text-gold-400 mb-3">
+                                <i class="fa-solid fa-code-compare mr-1.5"></i> ความแตกต่างสำคัญ: กองทุนประกันสังคม vs กองทุนเงินทดแทน
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-navy-800 p-4 rounded-xl border border-navy-700">
+                                    <h4 class="font-bold text-gold-300 text-base mb-1">1. กองทุนประกันสังคม</h4>
+                                    <p class="text-slate-200">คุ้มครองลูกจ้างและผู้ประกันตนกรณีประสบอันตรายหรือเจ็บป่วย <strong>"อันมิใช่เนื่องจากการทำงาน"</strong> (เช่น เจ็บป่วยทั่วไป อุบัติเหตุนอกเวลางาน คลอดบุตร ว่างงาน) โดย <strong>นายจ้าง ลูกจ้าง และรัฐบาล ร่วมกันจ่ายเงินสมทบ</strong></p>
+                                </div>
+                                <div class="bg-navy-800 p-4 rounded-xl border border-navy-700">
+                                    <h4 class="font-bold text-gold-300 text-base mb-1">2. กองทุนเงินทดแทน</h4>
+                                    <p class="text-slate-200">คุ้มครองลูกจ้างกรณีประสบอันตราย เจ็บป่วย ทุพพลภาพ ตาย หรือสูญหาย <strong>"อันเนื่องมาจากการทำงานให้นายจ้าง"</strong> โดย <strong>นายจ้างเป็นฝ่ายจ่ายเงินสมทบแต่เพียงฝ่ายเดียว</strong> (ลูกจ้างไม่ต้องจ่าย)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">4.1</span>
+                                ประเภทของผู้ประกันตนในระบบประกันสังคม
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="p-4 rounded-xl border-2 border-navy-200 bg-white">
+                                    <div class="text-navy-900 font-heading font-bold text-lg mb-1">มาตรา 33 (พนักงานเอกชน)</div>
+                                    <p class="text-sm text-slate-600">ลูกจ้างที่ทำงานในสถานประกอบการที่มีลูกจ้างตั้งแต่ 1 คนขึ้นไป อายุ 15-60 ปีบริบูรณ์ ได้รับความคุ้มครองครบทั้ง <strong>7 กรณี</strong></p>
+                                </div>
+                                <div class="p-4 rounded-xl border-2 border-gold-300 bg-white">
+                                    <div class="text-gold-700 font-heading font-bold text-lg mb-1">มาตรา 39 (ผู้ประกันตนภาคสมัครใจ)</div>
+                                    <p class="text-sm text-slate-600">ผู้ที่เคยเป็น ม.33 และลาออกจากงาน แต่ต้องการรักษาสิทธิประกันสังคมต่อ (ต้องสมัครภายใน 6 เดือน) คุ้มครอง <strong>6 กรณี</strong> (ยกเว้นว่างงาน)</p>
+                                </div>
+                                <div class="p-4 rounded-xl border-2 border-slate-200 bg-white">
+                                    <div class="text-slate-800 font-heading font-bold text-lg mb-1">มาตรา 40 (แรงงานอิสระ)</div>
+                                    <p class="text-sm text-slate-600">ผู้ประกอบอาชีพอิสระ/ฟรีแลนซ์ ที่ไม่เคยเป็น ม.33 มาก่อน เลือกจ่ายสมทบได้ 3 ทางเลือกตามสิทธิประโยชน์ที่ต้องการ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">4.2</span>
+                                สิทธิประโยชน์ 7 กรณีของประกันสังคม (มาตรา 33)
+                            </h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3.5 py-2 rounded-xl bg-navy-50 text-navy-900 font-medium text-sm border border-navy-200">1. กรณีประสบอันตรายหรือเจ็บป่วย</span>
+                                <span class="px-3.5 py-2 rounded-xl bg-navy-50 text-navy-900 font-medium text-sm border border-navy-200">2. กรณีคลอดบุตร</span>
+                                <span class="px-3.5 py-2 rounded-xl bg-navy-50 text-navy-900 font-medium text-sm border border-navy-200">3. กรณีทุพพลภาพ</span>
+                                <span class="px-3.5 py-2 rounded-xl bg-navy-50 text-navy-900 font-medium text-sm border border-navy-200">4. กรณีเสียชีวิต</span>
+                                <span class="px-3.5 py-2 rounded-xl bg-navy-50 text-navy-900 font-medium text-sm border border-navy-200">5. กรณีสงเคราะห์บุตร</span>
+                                <span class="px-3.5 py-2 rounded-xl bg-navy-50 text-navy-900 font-medium text-sm border border-navy-200">6. กรณีชราภาพ (บำเหน็จ/บำนาญ)</span>
+                                <span class="px-3.5 py-2 rounded-xl bg-gold-100 text-navy-950 font-semibold text-sm border border-gold-300">7. กรณีว่างงาน</span>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "ผู้ใดมีหน้าที่จ่ายเงินสมทบเข้า 'กองทุนเงินทดแทน'?",
+                        options: [
+                            "ก. ลูกจ้างจ่ายฝ่ายเดียว",
+                            "ข. นายจ้างจ่ายแต่เพียงฝ่ายเดียว",
+                            "ค. นายจ้างและลูกจ้างจ่ายฝ่ายละครึ่ง",
+                            "ง. รัฐบาลจ่ายให้ทั้งหมด 100%"
+                        ],
+                        correct: 1,
+                        explanation: "กองทุนเงินทดแทนเป็นกองทุนที่นายจ้างมีหน้าที่จ่ายเงินสมทบแต่เพียงฝ่ายเดียว เพื่อรับผิดชอบเมื่อลูกจ้างประสบอันตรายจากการทำงาน"
+                    },
+                    {
+                        question: "หากลูกจ้างประสบอุบัติเหตุรถล้มขณะเดินทางไปเที่ยวในวันหยุดสุดสัปดาห์ จะใช้สิทธิเบิกค่ารักษาพยาบาลจากกองทุนใด?",
+                        options: [
+                            "ก. กองทุนเงินทดแทน",
+                            "ข. กองทุนประกันสังคม (กรณีเจ็บป่วยอันมิใช่เนื่องจากการทำงาน)",
+                            "ค. กองทุนสงเคราะห์ลูกจ้าง",
+                            "ง. ไม่สามารถเบิกจากกองทุนใดได้เลย"
+                        ],
+                        correct: 1,
+                        explanation: "อุบัติเหตุในวันหยุดท่องเที่ยวเป็นการบาดเจ็บอันมิใช่เนื่องจากการทำงาน จึงต้องใช้สิทธิจากกองทุนประกันสังคม"
+                    },
+                    {
+                        question: "ผู้ประกันตนตามมาตรา 39 คือบุคคลกลุ่มใด?",
+                        options: [
+                            "ก. พนักงานบริษัทเอกชนที่ทำงานอยู่ในปัจจุบัน",
+                            "ข. ผู้ประกอบอาชีพอิสระที่ไม่เคยทำงานในระบบมาก่อน",
+                            "ค. ผู้ที่เคยเป็นผู้ประกันตนมาตรา 33 และลาออกจากงาน แต่สมัครส่งเงินสมทบต่อด้วยตนเอง",
+                            "ง. ข้าราชการและพนักงานราชการ"
+                        ],
+                        correct: 2,
+                        explanation: "ผู้ประกันตนมาตรา 39 คือผู้ที่เคยเป็น ม.33 ส่งเงินสมทบมาแล้วไม่น้อยกว่า 12 เดือน และลาออกจากงาน โดยสมัครใจส่งต่อภายใน 6 เดือน"
+                    },
+                    {
+                        question: "สิทธิประโยชน์ใดที่ผู้ประกันตนมาตรา 33 ได้รับ แต่ผู้ประกันตนมาตรา 39 จะ 'ไม่ได้รับ'?",
+                        options: [
+                            "ก. กรณีคลอดบุตร",
+                            "ข. กรณีชราภาพ",
+                            "ค. กรณีว่างงาน",
+                            "ง. กรณีสงเคราะห์บุตร"
+                        ],
+                        correct: 2,
+                        explanation: "ผู้ประกันตนมาตรา 39 จะได้รับความคุ้มครอง 6 กรณี ยกเว้น 'กรณีว่างงาน' เนื่องจากไม่ได้มีสถานะเป็นลูกจ้างในระบบแล้ว"
+                    },
+                    {
+                        question: "ข้อใดคือความคุ้มครองของ 'กองทุนเงินทดแทน'?",
+                        options: [
+                            "ก. จ่ายเงินชดเชยเมื่อลูกจ้างลาออกเองเพื่อไปเรียนต่อ",
+                            "ข. จ่ายค่ารักษาพยาบาลและค่าทดแทนเมื่อลูกจ้างบาดเจ็บหรือเจ็บป่วยเนื่องจากการทำงานให้นายจ้าง",
+                            "ค. จ่ายเงินสงเคราะห์บุตรรายเดือนจนบุตรอายุ 6 ปี",
+                            "ง. จ่ายเงินบำนาญชราภาพเมื่ออายุครบ 55 ปี"
+                        ],
+                        correct: 1,
+                        explanation: "กองทุนเงินทดแทนให้ความคุ้มครองเฉพาะกรณีที่ลูกจ้างประสบอันตราย เจ็บป่วย ทุพพลภาพ ตาย หรือสูญหาย อันเนื่องมาจากการทำงานให้นายจ้าง"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                shortTitle: "บทที่ 5: สัญญาจ้างแรงงาน",
+                title: "บทที่ 5: สัญญาจ้างแรงงาน",
+                subtitle: "องค์ประกอบของสัญญาจ้าง สิทธิและหน้าที่ของคู่สัญญา การทดลองงาน และการสิ้นสุดสัญญา",
+                icon: "fa-file-signature",
+                duration: "อ่านประมาณ 5 นาที",
+                contentHTML: `
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">5.1</span>
+                                องค์ประกอบของสัญญาจ้างแรงงาน (ต่างจากจ้างทำของอย่างไร?)
+                            </h3>
+                            <p class="text-slate-700 leading-relaxed mb-4">
+                                ตามประมวลกฎหมายแพ่งและพาณิชย์ มาตรา 575 <strong>"สัญญาจ้างแรงงาน"</strong> คือ สัญญาซึ่งบุคคลหนึ่งเรียกว่า <em>ลูกจ้าง</em> ตกลงจะทำงานให้แก่บุคคลอีกคนหนึ่งเรียกว่า <em>นายจ้าง</em> และนายจ้างตกลงจะให้สินจ้างตลอดเวลาที่ทำงานให้ โดยมีหัวใจสำคัญ 3 ประการ ได้แก่:
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <span class="text-gold-600 font-bold text-lg block mb-1">1. อำนาจบังคับบัญชา</span>
+                                    <p class="text-sm text-slate-600">นายจ้างมีสิทธิสั่งการ ควบคุมเวลาทำงาน และกำหนดระเบียบวินัยในการทำงานของลูกจ้างได้ (ต่างจากจ้างทำของที่มุ่งผลสำเร็จของงานเป็นหลัก)</p>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <span class="text-gold-600 font-bold text-lg block mb-1">2. การจ่ายสินจ้าง (ค่าจ้าง)</span>
+                                    <p class="text-sm text-slate-600">นายจ้างต้องจ่ายค่าตอบแทนตลอดระยะเวลาที่ลูกจ้างทำงานให้ ไม่ว่างานนั้นจะเสร็จสมบูรณ์หรือไม่ก็ตาม</p>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <span class="text-gold-600 font-bold text-lg block mb-1">3. ไม่ต้องทำเป็นหนังสือเสมอไป</span>
+                                    <p class="text-sm text-slate-600">สัญญาจ้างแรงงานไม่มีแบบที่กฎหมายบังคับ เพียงตกลงด้วยวาจาหรือการกระทำก็เกิดสัญญาจ้างที่สมบูรณ์ตามกฎหมายแล้ว</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-navy-50 border-l-4 border-navy-800 p-5 rounded-r-xl">
+                            <h4 class="font-heading font-bold text-navy-900 mb-2">
+                                <i class="fa-solid fa-user-check text-gold-600 mr-1.5"></i> ความเข้าใจที่ถูกต้องเกี่ยวกับ "การทดลองงาน" (Probation)
+                            </h4>
+                            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700">
+                                <li>กฎหมายแรงงาน <strong>ไม่ได้กำหนดระยะเวลาทดลองงานไว้ตายตัว</strong> (มักนิยมกำหนด 90–119 วัน)</li>
+                                <li><strong>ลูกจ้างทดลองงานถือเป็น "ลูกจ้าง" ตามกฎหมายทุกประการ</strong> ได้รับสิทธิวันหยุด วันลา และค่าล่วงเวลาเช่นเดียวกับพนักงานประจำ</li>
+                                <li>หากนายจ้างให้ทดลองงานเกิน <strong>119 วัน</strong> (ครบ 120 วันขึ้นไป) แล้วไม่ผ่านทดลองงาน นายจ้างต้องจ่าย <strong>ค่าชดเชย 30 วัน</strong> และต้องบอกกล่าวล่วงหน้าตามกฎหมาย</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-heading font-bold text-navy-900 mb-3 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center text-sm font-bold">5.2</span>
+                                การสิ้นสุดของสัญญาจ้างและการบอกกล่าวล่วงหน้า
+                            </h3>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                กรณีสัญญาจ้างที่ <strong>ไม่มีกำหนดระยะเวลาแน่นอน</strong> หากฝ่ายใด (นายจ้างเลิกจ้าง หรือ ลูกจ้างลาออก) ต้องการบอกเลิกสัญญา ต้องบอกกล่าวล่วงหน้าเป็นหนังสือให้อีกฝ่ายทราบในเมื่อถึงหรือก่อนจะถึงกำหนดจ่ายค่าจ้างคราวหนึ่งคราวใด เพื่อให้เป็นผลเลิกสัญญากันเมื่อถึงกำหนดจ่ายค่าจ้างคราวถัดไปข้างหน้า (หรืออย่างน้อย 1 งวดการจ่ายค่าจ้าง)
+                            </p>
+                        </div>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "ข้อใดคือเกณฑ์สำคัญที่สุดที่ใช้วัดว่าสัญญาใดเป็น 'สัญญาจ้างแรงงาน' ไม่ใช่ 'สัญญาจ้างทำของ'?",
+                        options: [
+                            "ก. การทำสัญญาเป็นลายลักษณ์อักษรและติดอากรแสตมป์",
+                            "ข. นายจ้างมี 'อำนาจบังคับบัญชา' สั่งการและควบคุมการทำงานของลูกจ้าง",
+                            "ค. การจ่ายค่าตอบแทนเป็นเงินสดเท่านั้น",
+                            "ง. การทำงานที่มุ่งเน้นผลสำเร็จของงานเพียงอย่างเดียว"
+                        ],
+                        correct: 1,
+                        explanation: "ลักษณะเด่นที่สุดของสัญญาจ้างแรงงานคือ 'อำนาจบังคับบัญชา' ที่นายจ้างสามารถสั่งการ ควบคุมเวลา และกำหนดระเบียบการทำงานของลูกจ้างได้"
+                    },
+                    {
+                        question: "สัญญาจ้างแรงงานต้องทำเป็นหนังสือลงลายมือชื่อทั้งสองฝ่ายจึงจะมีผลบังคับใช้ ใช่หรือไม่?",
+                        options: [
+                            "ก. ใช่ หากไม่ทำเป็นหนังสือสัญญาจะตกเป็นโมฆะทันที",
+                            "ข. ใช่ เฉพาะบริษัทที่มีพนักงานเกิน 10 คนขึ้นไป",
+                            "ค. ไม่ใช่ สัญญาจ้างแรงงานไม่มีแบบบังคับ สามารถตกลงด้วยวาจาก็มีผลสมบูรณ์",
+                            "ง. ไม่ใช่ แต่ต้องไปจดทะเบียนต่อสำนักงานสวัสดิการและคุ้มครองแรงงาน"
+                        ],
+                        correct: 2,
+                        explanation: "สัญญาจ้างแรงงานไม่มีแบบที่กฎหมายบังคับ เพียงแค่ตกลงจ้างงานกันด้วยวาจาและมีการทำงานจริง สัญญาจ้างแรงงานก็เกิดขึ้นโดยสมบูรณ์แล้ว"
+                    },
+                    {
+                        question: "ข้อใดกล่าวถูกต้องเกี่ยวกับ 'ลูกจ้างทดลองงาน'?",
+                        options: [
+                            "ก. ยังไม่ถือว่าเป็นลูกจ้างตามกฎหมาย จึงไม่มีสิทธิลาป่วย",
+                            "ข. กฎหมายบังคับให้ทดลองงานได้สูงสุดไม่เกิน 60 วัน",
+                            "ค. มีฐานะเป็นลูกจ้างตามกฎหมาย หากทำงานครบ 120 วันแล้วไม่ผ่านทดลองงาน นายจ้างต้องจ่ายค่าชดเชย",
+                            "ง. นายจ้างสามารถหักเงินเดือนในระหว่างทดลองงานได้ตามใจชอบ"
+                        ],
+                        correct: 2,
+                        explanation: "กฎหมายคุ้มครองแรงงานไม่แยกแยะระหว่างลูกจ้างทดลองงานกับพนักงานประจำ หากทำงานติดต่อกันครบ 120 วันขึ้นไป ย่อมมีสิทธิได้รับค่าชดเชยเมื่อถูกเลิกจ้าง"
+                    },
+                    {
+                        question: "หากบริษัทจ่ายเงินเดือนทุกวันที่ 30 ของเดือน และนายจ้างต้องการเลิกจ้างลูกจ้างโดยไม่มีความผิดในวันที่ 15 พฤษภาคม (โดยไม่จ่ายค่าสินจ้างแทนการบอกกล่าวล่วงหน้า) การเลิกจ้างจะมีผลเมื่อใด?",
+                        options: [
+                            "ก. มีผลทันทีในวันที่ 15 พฤษภาคม",
+                            "ข. มีผลในวันที่ 30 พฤษภาคม",
+                            "ค. มีผลในวันที่ 30 มิถุนายน (กำหนดจ่ายค่าจ้างคราวถัดไปข้างหน้า)",
+                            "ง. มีผลในวันที่ 31 ธันวาคม"
+                        ],
+                        correct: 2,
+                        explanation: "การบอกกล่าวล่วงหน้าในวันที่ 15 พ.ค. (ก่อนถึงรอบจ่ายวันที่ 30 พ.ค.) จะมีผลเลิกสัญญากันเมื่อถึงกำหนดจ่ายค่าจ้างคราวถัดไปข้างหน้า ซึ่งคือวันที่ 30 มิถุนายน"
+                    },
+                    {
+                        question: "กรณีใดที่นายจ้างสามารถเลิกจ้างลูกจ้างได้ทันทีโดย 'ไม่ต้องบอกกล่าวล่วงหน้า' และ 'ไม่ต้องจ่ายค่าชดเชย'?",
+                        options: [
+                            "ก. ลูกจ้างทำงานล่าช้าเพราะไม่ชำนาญงาน",
+                            "ข. บริษัทประสบภาวะขาดทุนและต้องการลดขนาดองค์กร",
+                            "ค. ลูกจ้างทุจริตต่อหน้าที่หรือกระทำความผิดอาญาโดยเจตนาแก่นายจ้าง",
+                            "ง. ลูกจ้างลาป่วยติดต่อกัน 3 วัน โดยมีใบรับรองแพทย์ถูกต้อง"
+                        ],
+                        correct: 2,
+                        explanation: "ตามมาตรา 119 หากลูกจ้างทุจริตต่อหน้าที่หรือกระทำความผิดอาญาโดยเจตนาแก่นายจ้าง นายจ้างสามารถเลิกจ้างได้ทันทีโดยไม่ต้องจ่ายค่าชดเชยและไม่ต้องบอกกล่าวล่วงหน้า"
+                    }
+                ]
+            }
+        ];
+
+        // =====================================================================
+        // STATE MANAGEMENT (จัดการสถานะการเรียนรู้และเก็บข้อมูลลง LocalStorage)
+        // =====================================================================
+        const STORAGE_KEY = 'thai_labor_law_edu_progress_v1';
+
+        let appState = {
+            currentView: 'home',       // 'home' หรือ 'lesson'
+            currentLessonId: 1,        // 1 - 5
+            currentLessonTab: 'content', // 'content' หรือ 'quiz'
+            // เก็บประวัติการทำข้อสอบของแต่ละบท: { [lessonId]: { completed: boolean, score: number, userAnswers: number[] } }
+            progress: {}
+        };
+
+        /**
+         * โหลดข้อมูลความคืบหน้าจาก LocalStorage
+         */
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    appState.progress = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error("ไม่สามารถโหลดข้อมูลจาก LocalStorage:", e);
+            }
+        }
+
+        /**
+         * บันทึกข้อมูลความคืบหน้าลง LocalStorage
+         */
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.progress));
+            } catch (e) {
+                console.error("ไม่สามารถบันทึกข้อมูลลง LocalStorage:", e);
+            }
+        }
+
+        /**
+         * แสดงข้อความแจ้งเตือนสวยงาม (แทน alert())
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                info: 'bg-navy-900 text-white border-gold-500',
+                success: 'bg-emerald-800 text-white border-emerald-400',
+                warning: 'bg-amber-600 text-white border-amber-300'
+            };
+            const icons = {
+                info: 'fa-circle-info text-gold-400',
+                success: 'fa-circle-check text-emerald-300',
+                warning: 'fa-triangle-exclamation text-white'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-xl border-l-4 text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-lg"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // =====================================================================
+        // RENDERING FUNCTIONS (ฟังก์ชันสร้างและอัปเดตส่วนแสดงผลต่างๆ)
+        // =====================================================================
+
+        /**
+         * อัปเดตแถบความคืบหน้า (Progress Bar) ทั้งบน Desktop และ Mobile
+         */
+        function updateProgressUI() {
+            const totalLessons = lessonsData.length;
+            let completedCount = 0;
+
+            lessonsData.forEach(lesson => {
+                if (appState.progress[lesson.id]?.completed) {
+                    completedCount++;
+                }
+            });
+
+            const percent = Math.round((completedCount / totalLessons) * 100);
+            const textStr = `${completedCount}/${totalLessons} บท (${percent}%)`;
+
+            document.getElementById('header-progress-text').textContent = textStr;
+            document.getElementById('header-progress-bar').style.width = `${percent}%`;
+            
+            document.getElementById('mobile-progress-text').textContent = textStr;
+            document.getElementById('mobile-progress-bar').style.width = `${percent}%`;
+        }
+
+        /**
+         * สร้างปุ่มนำทางบทเรียนบน Header (Desktop & Mobile)
+         */
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktop-lesson-nav');
+            const mobileNav = document.getElementById('mobile-lesson-nav');
+            
+            desktopNav.innerHTML = '';
+            mobileNav.innerHTML = '';
+
+            lessonsData.forEach(lesson => {
+                const isDone = appState.progress[lesson.id]?.completed;
+                const isActive = appState.currentView === 'lesson' && appState.currentLessonId === lesson.id;
+
+                // ปุ่มสำหรับ Desktop
+                const btnDesktop = document.createElement('button');
+                btnDesktop.onclick = () => navigateTo('lesson', lesson.id);
+                btnDesktop.className = `px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 border ${
+                    isActive 
+                        ? 'bg-gold-500 text-navy-950 border-gold-400 font-bold shadow' 
+                        : 'bg-navy-800/80 text-slate-200 border-navy-700 hover:bg-navy-700 hover:text-white'
+                }`;
+                btnDesktop.innerHTML = `
+                    ${isDone ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : `<span class="opacity-75">${lesson.id}.</span>`}
+                    <span>${lesson.shortTitle.replace(`บทที่ ${lesson.id}: `, '')}</span>
+                `;
+                desktopNav.appendChild(btnDesktop);
+
+                // ปุ่มสำหรับ Mobile
+                const btnMobile = document.createElement('button');
+                btnMobile.onclick = () => { navigateTo('lesson', lesson.id); toggleMobileMenu(); };
+                btnMobile.className = `w-full p-2.5 rounded-xl text-left text-xs font-medium flex items-center justify-between transition-colors ${
+                    isActive ? 'bg-gold-500 text-navy-950 font-bold' : 'bg-navy-900 text-slate-200 hover:bg-navy-800'
+                }`;
+                btnMobile.innerHTML = `
+                    <span>${lesson.shortTitle}</span>
+                    ${isDone 
+                        ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px]">${appState.progress[lesson.id].score}/5 คะแนน</span>` 
+                        : '<i class="fa-solid fa-chevron-right opacity-50"></i>'}
+                `;
+                mobileNav.appendChild(btnMobile);
+            });
+        }
+
+        /**
+         * สร้างการ์ดบทเรียนทั้ง 5 หัวข้อในหน้าแรก (Home View)
+         */
+        function renderHomeCards() {
+            const grid = document.getElementById('lesson-cards-grid');
+            grid.innerHTML = '';
+
+            lessonsData.forEach(lesson => {
+                const prog = appState.progress[lesson.id];
+                const isDone = prog?.completed;
+                const score = prog?.score ?? 0;
+
+                // กำหนดป้ายสถานะ (Badge)
+                let statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600"><i class="fa-regular fa-circle"></i> ยังไม่ทำแบบทดสอบ</span>`;
+                if (isDone) {
+                    const passed = score >= 3;
+                    statusBadge = passed
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check"></i> ผ่านแล้ว (${score}/5 คะแนน)</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-rotate-right"></i> ทำแล้ว (${score}/5 คะแนน)</span>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-gold-400 transition-all duration-300 flex flex-col justify-between overflow-hidden group";
+                card.innerHTML = `
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                                <i class="fa-solid ${lesson.icon}"></i>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-semibold text-gold-600 uppercase tracking-wider">หมวดที่ ${lesson.id} • ${lesson.duration}</span>
+                            <h4 class="text-lg font-heading font-bold text-navy-900 mt-1 group-hover:text-navy-700 transition-colors">
+                                ${lesson.title}
+                            </h4>
+                            <p class="text-sm text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                                ${lesson.subtitle}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <button onclick="navigateTo('lesson', ${lesson.id}, 'content')" class="flex-1 py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-heading font-semibold transition-colors text-center">
+                            เข้าสู่บทเรียน
+                        </button>
+                        <button onclick="navigateTo('lesson', ${lesson.id}, 'quiz')" class="py-2.5 px-3.5 rounded-xl border border-navy-200 bg-white hover:bg-gold-50 text-navy-900 text-sm font-semibold transition-colors" title="ทำแบบทดสอบท้ายบท">
+                            <i class="fa-solid fa-pen-to-square text-gold-600"></i> แบบทดสอบ
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * แสดงหน้าเนื้อหาบทเรียนและแบบทดสอบตามบทที่เลือก
+         */
+        function renderLessonView() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId);
+            if (!lesson) return;
+
+            // อัปเดตส่วนหัวของบทเรียน
+            const banner = document.getElementById('lesson-header-banner');
+            banner.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-950/60 text-gold-300 text-xs font-semibold">
+                            <i class="fa-solid ${lesson.icon}"></i>
+                            <span>บทเรียนที่ ${lesson.id} จากทั้งหมด 5 บท</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-white">${lesson.title}</h2>
+                        <p class="text-slate-300 text-sm sm:text-base">${lesson.subtitle}</p>
+                    </div>
+                </div>
+            `;
+
+            // แทรกเนื้อหาบทเรียน
+            document.getElementById('lesson-body-container').innerHTML = lesson.contentHTML;
+
+            // แทรกแบบทดสอบท้ายบท
+            renderQuizForLesson(lesson);
+
+            // สลับแท็บแสดงผล (เนื้อหา หรือ แบบทดสอบ)
+            switchLessonTab(appState.currentLessonTab, false);
+        }
+
+        /**
+         * สร้างฟอร์มแบบทดสอบ 5 ข้อสำหรับบทเรียนปัจจุบัน
+         */
+        function renderQuizForLesson(lesson) {
+            const container = document.getElementById('quiz-questions-container');
+            const resultBox = document.getElementById('quiz-result-box');
+            const statusBadge = document.getElementById('quiz-status-badge');
+            const submitBtn = document.getElementById('btn-submit-quiz');
+
+            const savedRecord = appState.progress[lesson.id];
+            const isSubmitted = Boolean(savedRecord?.completed);
+
+            container.innerHTML = '';
+
+            lesson.quiz.forEach((q, qIndex) => {
+                const userSelected = isSubmitted ? savedRecord.userAnswers[qIndex] : null;
+                
+                const qBlock = document.createElement('div');
+                qBlock.className = "p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3";
+                
+                let optionsHTML = '';
+                q.options.forEach((optText, optIndex) => {
+                    let optionStyle = "border-slate-200 bg-white hover:border-navy-400 text-slate-700";
+                    let statusIcon = "";
+
+                    if (isSubmitted) {
+                        if (optIndex === q.correct) {
+                            optionStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+                            statusIcon = `<i class="fa-solid fa-circle-check text-emerald-600 ml-auto text-lg"></i>`;
+                        } else if (optIndex === userSelected && userSelected !== q.correct) {
+                            optionStyle = "border-rose-500 bg-rose-50 text-rose-950";
+                            statusIcon = `<i class="fa-solid fa-circle-xmark text-rose-600 ml-auto text-lg"></i>`;
+                        } else {
+                            optionStyle = "border-slate-200 bg-white opacity-60 text-slate-500";
+                        }
+                    }
+
+                    optionsHTML += `
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition-all ${optionStyle}">
+                            <input type="radio" name="question_${qIndex}" value="${optIndex}" 
+                                ${userSelected === optIndex ? 'checked' : ''} 
+                                ${isSubmitted ? 'disabled' : ''}
+                                class="w-4 h-4 text-navy-900 focus:ring-gold-500">
+                            <span class="text-sm sm:text-base">${optText}</span>
+                            ${statusIcon}
+                        </label>
+                    `;
+                });
+
+                // กล่องเฉลยเหตุผลทางกฎหมาย (แสดงเมื่อกดส่งคำตอบแล้ว)
+                let explanationHTML = '';
+                if (isSubmitted) {
+                    const isCorrect = userSelected === q.correct;
+                    explanationHTML = `
+                        <div class="mt-3 p-4 rounded-xl text-sm ${isCorrect ? 'bg-emerald-100/70 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                            <p class="font-heading font-bold mb-1">
+                                ${isCorrect ? '<i class="fa-solid fa-check mr-1"></i> ตอบถูกต้อง!' : '<i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i> คำอธิบายเหตุผลทางกฎหมาย:'}
+                            </p>
+                            <p>${q.explanation}</p>
+                        </div>
+                    `;
+                }
+
+                qBlock.innerHTML = `
+                    <h4 class="font-heading font-bold text-navy-900 text-base sm:text-lg">
+                        <span class="text-gold-600 mr-1">ข้อที่ ${qIndex + 1}.</span> ${q.question}
+                    </h4>
+                    <div class="space-y-2.5 pt-1">
+                        ${optionsHTML}
+                    </div>
+                    ${explanationHTML}
+                `;
+                container.appendChild(qBlock);
+            });
+
+            // จัดการส่วนแสดงผลลัพธ์และปุ่มด้านล่าง
+            if (isSubmitted) {
+                const score = savedRecord.score;
+                const passed = score >= 3;
+                const nextLessonId = lesson.id < 5 ? lesson.id + 1 : null;
+
+                statusBadge.className = passed 
+                    ? "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"
+                    : "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+                statusBadge.innerHTML = `<i class="fa-solid fa-award mr-1"></i> ได้คะแนน ${score} / 5 คะแนน`;
+
+                resultBox.classList.remove('hidden');
+                resultBox.className = `mt-8 p-6 rounded-2xl border-2 ${passed ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}`;
+                resultBox.innerHTML = `
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-center sm:text-left">
+                            <h4 class="font-heading font-bold text-xl ${passed ? 'text-emerald-900' : 'text-amber-900'}">
+                                ${passed ? '🎉 ยินดีด้วย! คุณผ่านเกณฑ์แบบทดสอบบทนี้แล้ว' : '💪 พยายามอีกนิด! ลองทบทวนเฉลยแล้วทำใหม่อีกครั้ง'}
+                            </h4>
+                            <p class="text-sm mt-1 ${passed ? 'text-emerald-700' : 'text-amber-800'}">
+                                คะแนนของคุณคือ <strong>${score} เต็ม 5 คะแนน</strong> (เกณฑ์ผ่าน 3 คะแนนขึ้นไป)
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="retakeQuiz(${lesson.id})" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-navy-900 font-semibold text-sm transition-colors">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i> ทำแบบทดสอบใหม่
+                            </button>
+                            ${nextLessonId 
+                                ? `<button onclick="navigateTo('lesson', ${nextLessonId}, 'content')" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 font-bold text-sm shadow transition-colors">
+                                    ไปบทถัดไป (บทที่ ${nextLessonId}) <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                                   </button>`
+                                : `<button onclick="openSummaryModal()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow transition-colors">
+                                    <i class="fa-solid fa-trophy mr-1.5"></i> ดูสรุปผลและเกียรติบัตร
+                                   </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+                submitBtn.classList.add('hidden');
+            } else {
+                statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700";
+                statusBadge.textContent = "ยังไม่ส่งคำตอบ";
+                resultBox.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
+        // INTERACTION & NAVIGATION HANDLERS (ฟังก์ชันโต้ตอบกับผู้ใช้)
+        // =====================================================================
+
+        /**
+         * เปลี่ยนหน้าแสดงผลในรูปแบบ Single-Page Application
+         */
+        function navigateTo(view, lessonId = 1, tab = 'content') {
+            appState.currentView = view;
+            if (view === 'lesson') {
+                appState.currentLessonId = lessonId;
+                appState.currentLessonTab = tab;
+            }
+
+            const homeSection = document.getElementById('view-home');
+            const lessonSection = document.getElementById('view-lesson');
+
+            if (view === 'home') {
+                homeSection.classList.remove('hidden');
+                lessonSection.classList.add('hidden');
+                renderHomeCards();
+            } else {
+                homeSection.classList.add('hidden');
+                lessonSection.classList.remove('hidden');
+                renderLessonView();
+            }
+
+            renderNavigation();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * สลับแท็บภายในหน้าบทเรียนระหว่าง "เนื้อหาบทเรียน" และ "แบบทดสอบท้ายบท"
+         */
+        function switchLessonTab(tab, scroll = true) {
+            appState.currentLessonTab = tab;
+            const contentPanel = document.getElementById('lesson-content-panel');
+            const quizPanel = document.getElementById('lesson-quiz-panel');
+            const btnContent = document.getElementById('tab-btn-content');
+            const btnQuiz = document.getElementById('tab-btn-quiz');
+
+            if (tab === 'content') {
+                contentPanel.classList.remove('hidden');
+                quizPanel.classList.add('hidden');
+                btnContent.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-heading font-semibold transition-all bg-navy-900 text-white shadow";
+                btnQuiz.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-heading font-semibold transition-all text-slate-600 hover:text-navy-900";
+            } else {
+                contentPanel.classList.add('hidden');
+                quizPanel.classList.remove('hidden');
+                btnQuiz.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-heading font-semibold transition-all bg-navy-900 text-white shadow";
+                btnContent.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-heading font-semibold transition-all text-slate-600 hover:text-navy-900";
+            }
+
+            if (scroll) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        /**
+         * ตรวจคำตอบแบบทดสอบท้ายบท
+         */
+        function submitQuiz() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId);
+            if (!lesson) return;
+
+            const userAnswers = [];
+            for (let i = 0; i < lesson.quiz.length; i++) {
+                const selected = document.querySelector(`input[name="question_${i}"]:checked`);
+                if (!selected) {
+                    showToast(`กรุณาตอบคำถามข้อที่ ${i + 1} ให้ครบก่อนส่งคำตอบ`, 'warning');
+                    return;
+                }
+                userAnswers.push(parseInt(selected.value, 10));
+            }
+
+            // คำนวณคะแนน
+            let score = 0;
+            lesson.quiz.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    score++;
+                }
+            });
+
+            // บันทึกผลลง State และ LocalStorage
+            appState.progress[lesson.id] = {
+                completed: true,
+                score: score,
+                userAnswers: userAnswers
+            };
+            saveProgress();
+            updateProgressUI();
+            renderNavigation();
+            renderQuizForLesson(lesson);
+
+            showToast(`ตรวจคะแนนเรียบร้อย! คุณได้ ${score}/5 คะแนน`, score >= 3 ? 'success' : 'info');
+            document.getElementById('quiz-result-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /**
+         * รีเซ็ตแบบทดสอบเฉพาะบทเพื่อทำใหม่
+         */
+        function retakeQuiz(lessonId) {
+            delete appState.progress[lessonId];
+            saveProgress();
+            updateProgressUI();
+            renderNavigation();
+            const lesson = lessonsData.find(l => l.id === lessonId);
+            renderQuizForLesson(lesson);
+            showToast('รีเซ็ตแบบทดสอบเรียบร้อย สามารถทำใหม่ได้ทันที', 'info');
+        }
+
+        /**
+         * เปิด/ปิดเมนูบนหน้าจอมือถือ
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        /**
+         * เปิดหน้าต่างสรุปผลคะแนนรวมและเกียรติบัตรจำลอง
+         */
+        function openSummaryModal() {
+            const modal = document.getElementById('summary-modal');
+            const tbody = document.getElementById('modal-score-table-body');
+            const certSection = document.getElementById('certificate-section');
+
+            let completedCount = 0;
+            let totalScore = 0;
+            tbody.innerHTML = '';
+
+            lessonsData.forEach(lesson => {
+                const prog = appState.progress[lesson.id];
+                const isDone = Boolean(prog?.completed);
+                const score = prog?.score ?? 0;
+
+                if (isDone) {
+                    completedCount++;
+                    totalScore += score;
+                }
+
+                const row = document.createElement('tr');
+                row.className = "hover:bg-slate-50";
+                row.innerHTML = `
+                    <td class="py-3 px-4 font-medium text-navy-900">${lesson.shortTitle}</td>
+                    <td class="py-3 px-4 text-center">
+                        ${isDone 
+                            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">ทำแล้ว</span>' 
+                            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500">ยังไม่ทำ</span>'}
+                    </td>
+                    <td class="py-3 px-4 text-center font-bold ${isDone ? 'text-navy-900' : 'text-slate-400'}">
+                        ${isDone ? `${score} / 5` : '-'}
+                    </td>
+                    <td class="py-3 px-4 text-right">
+                        <button onclick="closeSummaryModal(); navigateTo('lesson', ${lesson.id}, 'quiz');" class="text-xs font-semibold text-gold-600 hover:text-gold-700 underline">
+                            ${isDone ? 'ดูเฉลย' : 'ทำแบบทดสอบ'}
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // อัปเดตตัวเลขสรุปด้านบนของ Modal
+            document.getElementById('modal-completed-count').textContent = `${completedCount} / 5 บท`;
+            document.getElementById('modal-total-score').textContent = `${totalScore} / 25 คะแนน`;
+
+            let gradeText = "กำลังเรียนรู้";
+            if (completedCount === 5) {
+                if (totalScore >= 20) gradeText = "ดีเยี่ยม (ผ่านเกณฑ์)";
+                else if (totalScore >= 15) gradeText = "ผ่านเกณฑ์มาตรฐาน";
+                else gradeText = "ควรทบทวนเพิ่มเติม";
+            }
+            document.getElementById('modal-grade-status').textContent = gradeText;
+
+            // แสดงเกียรติบัตรจำลองเมื่อทำครบทั้ง 5 บท
+            if (completedCount === 5) {
+                const today = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+                certSection.className = "border-4 border-double border-gold-500 rounded-2xl p-6 sm:p-8 bg-gradient-to-b from-navy-900 to-navy-950 text-white text-center shadow-lg relative overflow-hidden";
+                certSection.innerHTML = `
+                    <div class="space-y-3 relative z-10">
+                        <div class="w-14 h-14 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center text-2xl mx-auto shadow-md">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <span class="text-xs uppercase tracking-widest text-gold-300 font-heading block">เกียรติบัตรอิเล็กทรอนิกส์ (จำลอง)</span>
+                        <h4 class="text-xl sm:text-2xl font-heading font-bold text-white">ขอมอบเกียรติบัตรฉบับนี้เพื่อแสดงว่า</h4>
+                        <div class="py-2">
+                            <input type="text" id="cert-user-name" placeholder="พิมพ์ชื่อ-นามสกุลของคุณที่นี่..." value="ผู้สำเร็จการเรียนรู้กฎหมายแรงงาน" 
+                                class="bg-navy-800/80 border border-gold-500/50 rounded-xl px-4 py-2 text-center text-gold-300 font-heading font-bold text-lg sm:text-xl w-full max-w-md focus:outline-none focus:border-gold-400">
+                        </div>
+                        <p class="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+                            ได้ผ่านการศึกษาและทำแบบทดสอบวัดความรู้ครบทั้ง 5 หมวดหมู่ ในหลักสูตร <strong class="text-white">"ความรู้เบื้องต้นเกี่ยวกับกฎหมายแรงงานไทย"</strong> ด้วยคะแนนรวม <strong class="text-gold-400">${totalScore} / 25 คะแนน</strong>
+                        </p>
+                        <p class="text-xs text-slate-400 pt-2">ออกให้ ณ วันที่ ${today}</p>
+                        <div class="pt-3">
+                            <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-heading font-bold text-xs sm:text-sm shadow transition-colors">
+                                <i class="fa-solid fa-print mr-1.5"></i> พิมพ์ / บันทึกหน้าเกียรติบัตร (PDF)
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                certSection.className = "border-2 border-dashed border-slate-300 rounded-2xl p-6 bg-slate-50 text-center space-y-2";
+                certSection.innerHTML = `
+                    <i class="fa-solid fa-lock text-3xl text-slate-400"></i>
+                    <h4 class="font-heading font-bold text-navy-900">ปลดล็อกเกียรติบัตรเมื่อทำแบบทดสอบครบทั้ง 5 บทเรียน</h4>
+                    <p class="text-xs sm:text-sm text-slate-500">ขณะนี้คุณทำแบบทดสอบไปแล้ว ${completedCount} จาก 5 บทเรียน เหลืออีก ${5 - completedCount} บทเรียน</p>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeSummaryModal() {
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        /**
+         * รีเซ็ตประวัติการเรียนทั้งหมด
+         */
+        function resetAllProgress() {
+            appState.progress = {};
+            saveProgress();
+            updateProgressUI();
+            renderNavigation();
+            renderHomeCards();
+            showToast('ล้างประวัติการเรียนและคะแนนทั้งหมดเรียบร้อยแล้ว', 'info');
+        }
+
+        // =====================================================================
+        // INITIALIZATION (เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์)
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            updateProgressUI();
+            renderNavigation();
+            renderHomeCards();
+        });
+    </script>
+</body>
+</html>
